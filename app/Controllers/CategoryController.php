@@ -14,9 +14,11 @@ use Tempest\Router\Delete;
 use Tempest\Router\Get;
 use Tempest\Router\Post;
 use Tempest\Router\Put;
+use Tempest\Router\Stateless;
 use Tempest\Router\WithoutMiddleware;
 use Tempest\Router\PreventCrossSiteRequestsMiddleware;
 
+#[Stateless]
 final class CategoryController
 {
     public function __construct(
