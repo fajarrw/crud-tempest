@@ -1,0 +1,11 @@
+{
+    frankenphp {
+        num_threads 200
+        max_threads 400
+    }
+}
+
+:3003 {
+    root * public/
+    php_server
+}
