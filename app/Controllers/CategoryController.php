@@ -2,23 +2,24 @@
 
 namespace App\Controllers;
 
-use App\Repositories\CategoryRepository;
+use App\Middleware\NoStoreMiddleware;
 use App\Models\Category;
-
-use Tempest\Http\Response;
-use Tempest\Http\Request;
+use App\Repositories\CategoryRepository;
 use Tempest\Http\GenericResponse;
+use Tempest\Http\Request;
+use Tempest\Http\Response;
 use Tempest\Http\Status;
-
 use Tempest\Router\Delete;
 use Tempest\Router\Get;
 use Tempest\Router\Post;
+use Tempest\Router\PreventCrossSiteRequestsMiddleware;
 use Tempest\Router\Put;
 use Tempest\Router\Stateless;
+use Tempest\Router\WithMiddleware;
 use Tempest\Router\WithoutMiddleware;
-use Tempest\Router\PreventCrossSiteRequestsMiddleware;
 
 #[Stateless]
+#[WithMiddleware(NoStoreMiddleware::class)]
 final class CategoryController
 {
     public function __construct(
@@ -70,7 +71,6 @@ final class CategoryController
         int $id,
         Request $request,
     ): Response {
-
         $body = $request->body;
         $category = $this->categoryRepository->findById($id);
 
@@ -86,7 +86,7 @@ final class CategoryController
         $category->cat_subcats = (int) ($body['subcats'] ?? $category->cat_subcats);
         $category->cat_files = (int) ($body['files'] ?? $category->cat_files);
 
-        if (! $this->categoryRepository->update($id, $category)){
+        if (! $this->categoryRepository->update($id, $category)) {
             return new GenericResponse(
                 status: Status::INTERNAL_SERVER_ERROR,
                 body: ['message' => 'Update failed'],
