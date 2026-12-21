@@ -2,7 +2,7 @@ FROM dunglas/frankenphp:1.14.2-php8.5
 
 WORKDIR /app
 
-RUN install-php-extensions pdo_mysql opcache
+RUN install-php-extensions pdo_mysql opcache intl zip
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
