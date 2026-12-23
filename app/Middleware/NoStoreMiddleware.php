@@ -16,6 +16,8 @@ final class NoStoreMiddleware implements HttpMiddleware
     public function __invoke(Request $request, HttpMiddlewareCallable $next): Response
     {
         $response = $next($request);
-        return $response->addHeader('Cache-Control', 'no-store');
+        return $response
+            ->removeHeader('cache-control')
+            ->addHeader('Cache-Control', 'no-store');
     }
 }

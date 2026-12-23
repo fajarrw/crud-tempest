@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.14.2-php8.5
+FROM dunglas/frankenphp:1.13.5-php8.5
 
 WORKDIR /app
 
