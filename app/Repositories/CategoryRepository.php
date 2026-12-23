@@ -4,14 +4,15 @@ namespace App\Repositories;
 
 use App\Models\Category;
 use Tempest\Database\Database;
-use Tempest\Database\PrimaryKey;
 use Tempest\Database\Query;
+use Tempest\Log\Logger;
 
 final readonly class CategoryRepository
 {
     public function __construct(
+        private Category $category,
         private Database $database,
-        private Category $category
+        private Logger $logger,
     ) {}
 
     public function findById(int $id): ?Category
