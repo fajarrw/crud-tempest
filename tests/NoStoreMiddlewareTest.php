@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use App\Middleware\NoStoreMiddleware;
+use App\Middlewares\NoStoreMiddleware;
 use PHPUnit\Framework\TestCase;
 use Tempest\Http\GenericResponse;
 use Tempest\Http\Method;

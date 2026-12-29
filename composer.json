@@ -95,7 +95,14 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\Entities\\": "src/entities/",
+            "App\\Dtos\\": "src/dtos/",
+            "App\\Repositories\\": "src/repositories/",
+            "App\\Services\\": "src/services/",
+            "App\\Controllers\\": "src/controllers/",
+            "App\\Routes\\": "src/routes/",
+            "App\\Exceptions\\": "src/exceptions/",
+            "App\\Middlewares\\": "src/middlewares/"
         }
     },
     "autoload-dev": {
