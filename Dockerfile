@@ -18,4 +18,4 @@ RUN composer install \
 
 EXPOSE 3003
 
-CMD ["frankenphp", "run", "--config", "/app/caddyfile"]
+CMD ["frankenphp", "run", "--config", "/app/Caddyfile"]

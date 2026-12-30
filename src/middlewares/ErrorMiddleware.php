@@ -10,11 +10,14 @@ use Tempest\Http\GenericResponse;
 use Tempest\Http\Request;
 use Tempest\Http\Response;
 use Tempest\Http\Status;
+use Tempest\Log\Logger;
 use Tempest\Router\HttpMiddleware;
 use Tempest\Router\HttpMiddlewareCallable;
 
 final class ErrorMiddleware implements HttpMiddleware
 {
+    public function __construct(private readonly Logger $logger) {}
+
     public function __invoke(Request $request, HttpMiddlewareCallable $next): Response
     {
         try {
@@ -26,7 +29,9 @@ final class ErrorMiddleware implements HttpMiddleware
             ]);
         } catch (ItemNotFoundException $exception) {
             return new GenericResponse(status: Status::NOT_FOUND, body: ['message' => $exception->getMessage()]);
-        } catch (\Throwable) {
+        } catch (\Throwable $exception) {
+            $this->logger->error('Unhandled request exception.', ['exception' => $exception]);
+
             return new GenericResponse(status: Status::INTERNAL_SERVER_ERROR, body: [
                 'message' => 'An unexpected error occurred.',
             ]);

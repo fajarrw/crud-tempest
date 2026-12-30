@@ -95,6 +95,7 @@
     },
     "autoload": {
         "psr-4": {
+            "App\\Config\\": "src/config/",
             "App\\Entities\\": "src/entities/",
             "App\\Dtos\\": "src/dtos/",
             "App\\Repositories\\": "src/repositories/",
@@ -117,6 +118,7 @@
             "@php ./tempest key:generate"
         ],
         "post-autoload-dump": [
+            "@php ./vendor/bin/tempest cache:clear --all --internal --force",
             "@php ./vendor/bin/tempest discovery:generate --no-interaction"
         ],
         "serve": "php serve.php",
